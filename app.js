@@ -241,7 +241,7 @@ client = OpenAI(
 
 stream = client.chat.completions.create(
     model="deepseek-v4.1-flash",
-    messages=[{"role": "user", "content": "用三句话介绍 Chat2API"}],
+    messages=[{"role": "user", "content": "用三句话介绍 Quota2API"}],
     stream=True,
 )
 
@@ -257,7 +257,7 @@ client = OpenAI(
 
 stream = client.chat.completions.create(
     model="deepseek-v4.1-flash",
-    messages=[{"role": "user", "content": "Introduce Chat2API in 3 sentences"}],
+    messages=[{"role": "user", "content": "Introduce Quota2API in 3 sentences"}],
     stream=True,
 )
 
@@ -305,16 +305,16 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
 
   const I18N = {
     en: {
-      title: 'Chat2API — One OpenAI-Compatible API for 16 AI Web UIs',
+      title: 'Quota2API — Turn web AI chat quotas into a self-hosted OpenAI-compatible API gateway (Chat2API)',
       'nav.features': 'Features',
       'nav.providers': 'Providers',
       'nav.showcase': 'Preview',
       'nav.deploy': 'Download',
       'nav.api': 'API',
       'nav.faq': 'FAQ',
-      'hero.badge': 'v1.6.0 Released · 2026-12 Model Catalog & NAS Packages',
-      'hero.title': 'Every AI web UI,<br />behind one OpenAI API',
-      'hero.subtitle': 'Unify 16 built-in providers including DeepSeek, GLM, Kimi, MiniMax, Qwen, and Doubao. Runs as a Desktop App, Docker Web edition, Synology/fnOS/QNAP NAS package, or npm CLI with auto check-in, health alerts, and universal tool calling.',
+      'hero.badge': 'Formerly Chat2API · v1.6.0 · 2026-12 Catalog & NAS Packages',
+      'hero.title': 'Turn web AI chat quotas<br />into one OpenAI gateway',
+      'hero.subtitle': 'Quota2API (formerly Chat2API) turns web AI chat quotas from 16 built-in providers — including DeepSeek, GLM, Kimi, MiniMax, Qwen, and Doubao — into a self-hosted OpenAI-compatible API gateway. Runs on Desktop, Docker, Synology/fnOS/QNAP NAS, and npm CLI with auto check-in, health alerts, and universal tool calling.',
       'hero.ctaPrimary': 'Download v1.6.0',
       'hero.ctaSecondary': 'Explore 16 Providers',
       'hero.windowTag': 'OpenAI Compatible',
@@ -325,7 +325,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
       'metrics.deploy': 'Desktop / Docker / NAS / CLI',
       'flow.eyebrow': 'Architecture',
       'flow.title': 'Connect once, use everywhere',
-      'flow.desc': 'Chat2API runs a single local or self-hosted HTTP server exposing standard OpenAI /v1 endpoints while coordinating multi-account routing, model mapping, and context windows.',
+      'flow.desc': 'Quota2API runs a single local or self-hosted HTTP server exposing standard OpenAI /v1 endpoints while coordinating multi-account web quotas, model mapping, and context windows.',
       'flow.clients': 'Your Clients',
       'flow.core1': 'Round Robin / Fill First / Failover',
       'flow.core2': 'Wildcard model mapping & Auto dispersion',
@@ -351,7 +351,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
       'f6.desc': 'All credentials, sessions, and logs remain on your machine or /data volume. Supports multi-API-key auth, Web UI password, AES-256-GCM encryption at rest, and sensitive log redaction.',
       'providers.eyebrow': 'Providers · 2026-12 Catalog',
       'providers.title': '16 built-in providers — click any model to copy ID',
-      'providers.desc': 'Synced directly with Chat2API v1.6.0 built-in provider configs with retired models removed. Filter by auth flow or auto check-in support.',
+      'providers.desc': 'Synced directly with Quota2API (formerly Chat2API) v1.6.0 built-in provider configs with retired models removed. Filter by auth flow or auto check-in support.',
       'providers.filterAll': 'All (16)',
       'providers.filterOAuth': 'OAuth Login',
       'providers.filterCheckin': 'Auto Check-in',
@@ -368,8 +368,8 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
       'showcase.t5': 'Auto Check-in',
       'showcase.t6': 'Health Monitor',
       'deploy.eyebrow': 'Download & Deploy · v1.6.0',
-      'deploy.title': 'Run Chat2API your way',
-      'deploy.desc': 'Every target is built from the exact same frontend and backend codebase and published to GitHub Releases and GHCR.',
+      'deploy.title': 'Run Quota2API your way',
+      'deploy.desc': 'Every target is built from the exact same frontend and backend codebase and published to GitHub Releases and GHCR. During the Chat2API → Quota2API transition, v1.6.0 packages, Docker images (ghcr.io/margrop/chat2api), and CHAT2API_* env vars keep their existing identifiers.',
       'deploy.tabDesktop': 'Desktop App',
       'deploy.tabNas': 'NAS Packages',
       'deploy.macDesc': 'Apple Silicon & Intel · Menu bar tray',
@@ -397,7 +397,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
       'env.autoStart': 'Automatically start the /v1 proxy on container startup',
       'api.eyebrow': 'Quickstart',
       'api.title': 'Change one Base URL to plug in everywhere',
-      'api.desc': 'Point any OpenAI-compatible client to your Chat2API instance (e.g. http://127.0.0.1:8080/v1), enter your API key and model ID, and start streaming.',
+      'api.desc': 'Point any OpenAI-compatible client to your Quota2API instance (e.g. http://127.0.0.1:8080/v1), enter your API key and model ID, and start streaming.',
       'api.p1': 'List available & mapped models',
       'api.p2': 'SSE streaming & reasoning_content',
       'api.p3': 'Account health (200 ok / 503 degraded)',
@@ -405,16 +405,18 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
       'faq.eyebrow': 'FAQ',
       'faq.title': 'Common questions before you deploy',
       'faq.q1': 'macOS says "App is damaged and can\'t be opened"?',
-      'faq.a1': 'Unsigned open-source apps downloaded outside the App Store can trigger macOS Gatekeeper. After moving Chat2API to Applications, run:',
+      'faq.a1': 'Unsigned open-source apps downloaded outside the App Store can trigger macOS Gatekeeper. After moving Quota2API (currently packaged as Chat2API.app in v1.6.0) to Applications, run:',
       'faq.q2': 'What is the difference between Desktop and Docker Web?',
       'faq.a2': 'Both share the exact same codebase and proxy engine. Desktop is ideal for personal machines with system tray and in-app OAuth login; Docker Web and NAS packages run 24/7 on servers or home NAS with single-port UI + /v1 API, Web password auth, and AES-256-GCM encryption.',
       'faq.q3': 'How does auto check-in prevent duplicates and rate spikes?',
       'faq.a3': 'The scheduler deduplicates by UTC+8 business day so each account checks in once daily, with configurable 15–1440 min intervals and 0–60 min random jitter. Currently supports MiniMax, WorkBuddy, Trae CN, Qoder, QuWork, Doubao, ModelScope, and LongCat.',
       'faq.q4': 'Why can\'t other devices on my LAN reach 127.0.0.1:8080?',
       'faq.a4': '127.0.0.1 always points to the caller itself. Use the host\'s LAN IP or domain, bind to 0.0.0.0 (Docker maps it automatically; npm CLI uses --host 0.0.0.0), and enable API Key authentication plus a Web password.',
+      'faq.q6': 'What is the relationship between Quota2API and Chat2API?',
+      'faq.a6': '<strong>Quota2API</strong> is the new brand name for <strong>Chat2API</strong> — turning web AI chat quotas into a self-hosted OpenAI-compatible API gateway. The primary homepage is now <a href="https://quota2api.margrop.net">quota2api.margrop.net</a>, while <code>chat2api.margrop.net</code> stays reachable via 301 redirect. Published v1.6.0 binaries, Docker images, and <code>CHAT2API_*</code> env vars keep existing names during the transition.',
       'faq.q5': 'What license is used and how does it relate to upstream?',
-      'faq.a5': 'Chat2API is licensed under <strong>GPL-3.0</strong>. You may freely use, modify, and distribute it under the same license. This fork builds on <a href="https://github.com/xiaoY233/Chat2API" target="_blank" rel="noopener noreferrer">xiaoY233/Chat2API</a> with the 2026-12 model catalog, Docker Web, NAS packages, auto check-in, and health monitoring.',
-      'cta.title': 'Unify all your AI channels today',
+      'faq.a5': 'Quota2API (formerly Chat2API) is licensed under <strong>GPL-3.0</strong>. You may freely use, modify, and distribute it under the same license. This fork builds on <a href="https://github.com/xiaoY233/Chat2API" target="_blank" rel="noopener noreferrer">xiaoY233/Chat2API</a> with the 2026-12 model catalog, Docker Web, NAS packages, auto check-in, and health monitoring.',
+      'cta.title': 'Unify all your AI web quotas today',
       'cta.desc': 'Free, open source, and running entirely on your own hardware.',
       'cta.primary': 'Get v1.6.0',
       'cta.secondary': 'View on GitHub',
@@ -478,7 +480,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem('chat2api-theme', theme); } catch {}
+    try { localStorage.setItem('quota2api-theme', theme); } catch {}
     const meta = document.getElementById('theme-color-meta');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0f' : '#f7f5f0');
 
@@ -494,7 +496,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
   function applyLang(lang) {
     state.lang = lang;
     document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
-    try { localStorage.setItem('chat2api-lang', lang); } catch {}
+    try { localStorage.setItem('quota2api-lang', lang); } catch {}
 
     const langBtn = document.getElementById('lang-toggle');
     if (langBtn) langBtn.textContent = lang === 'en' ? '中文' : 'EN';
@@ -589,7 +591,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
     if (img && img.getAttribute('src') !== src) {
       img.setAttribute('src', src);
     }
-    if (img) img.setAttribute('alt', `Chat2API ${state.screen}`);
+    if (img) img.setAttribute('alt', `Quota2API ${state.screen}`);
     if (url) url.textContent = data.url;
     if (caption) caption.textContent = data.caption[state.lang];
     if (note) {

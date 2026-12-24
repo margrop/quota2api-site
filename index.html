@@ -3,19 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chat2API — 统一多平台 AI 服务的 OpenAI 兼容网关</title>
-  <meta name="description" content="Chat2API 将 DeepSeek、GLM、Kimi、MiniMax、Qwen、Doubao 等 16 个主流 AI 平台网页端统一转换为标准 OpenAI 兼容 API。支持桌面客户端、Docker Web、群晖/飞牛/威联通 NAS 套件与 npm CLI，内置自动签到、健康监控与通用工具调用。" />
+  <title>Quota2API — 将网页 AI 对话额度转为自托管 OpenAI 兼容 API 网关（Chat2API）</title>
+  <meta name="description" content="Quota2API（原 Chat2API）— Turn web AI chat quotas into a self-hosted OpenAI-compatible API gateway. 统一将 DeepSeek、GLM、Kimi、MiniMax、Qwen、Doubao 等 16 个内置渠道的网页额度转为标准 OpenAI 兼容 API，支持桌面客户端、Docker Web、NAS 套件与 npm CLI。" />
+  <meta name="keywords" content="Quota2API, Chat2API, Web Quota, OpenAI-compatible API Gateway, OpenAI 兼容 API, DeepSeek, GLM, Kimi, MiniMax, Qwen, Doubao, Docker, NAS, Auto Check-in" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://chat2api.margrop.net/" />
-  <meta property="og:title" content="Chat2API — 统一多平台 AI 服务的 OpenAI 兼容网关" />
-  <meta property="og:description" content="将 16 个主流 AI 网页端统一转换为 OpenAI 兼容 API，支持桌面端、Docker、NAS 套件与 npm CLI。内置自动签到、健康检查与负载均衡。" />
-  <meta property="og:image" content="https://chat2api.margrop.net/assets/screenshots/dashboard-light.png" />
+  <meta property="og:url" content="https://quota2api.margrop.net/" />
+  <meta property="og:title" content="Quota2API — Turn web AI chat quotas into a self-hosted OpenAI-compatible API gateway (Chat2API)" />
+  <meta property="og:description" content="将 16 个主流 AI 网页端额度统一转换为 OpenAI 兼容 API 网关，支持桌面端、Docker、NAS 套件与 npm CLI。内置自动签到、健康检查与负载均衡。" />
+  <meta property="og:image" content="https://quota2api.margrop.net/assets/screenshots/dashboard-light.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Chat2API — 统一多平台 AI 服务的 OpenAI 兼容网关" />
-  <meta name="twitter:description" content="把所有 AI 网页端，变成一个 OpenAI 兼容 API。支持 16 个内置渠道、自动签到、健康监控与多平台部署。" />
-  <meta name="twitter:image" content="https://chat2api.margrop.net/assets/screenshots/dashboard-light.png" />
+  <meta name="twitter:title" content="Quota2API — Turn web AI chat quotas into a self-hosted OpenAI-compatible API gateway (Chat2API)" />
+  <meta name="twitter:description" content="把所有 AI 网页额度，变成一个自托管 OpenAI 兼容 API 网关（原 Chat2API）。支持 16 个内置渠道、自动签到、健康监控与多平台部署。" />
+  <meta name="twitter:image" content="https://quota2api.margrop.net/assets/screenshots/dashboard-light.png" />
   <meta name="theme-color" content="#f7f5f0" id="theme-color-meta" />
-  <link rel="canonical" href="https://chat2api.margrop.net/" />
+  <link rel="canonical" href="https://quota2api.margrop.net/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Quota2API",
+    "alternateName": ["Chat2API", "Quota2API Gateway"],
+    "url": "https://quota2api.margrop.net/",
+    "description": "Turn web AI chat quotas into a self-hosted OpenAI-compatible API gateway (Chat2API).",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Windows, Linux, Docker, Synology DSM, fnOS, QNAP",
+    "softwareVersion": "1.6.0",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "codeRepository": "https://github.com/margrop/Chat2API"
+  }
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="256x256" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,14 +45,14 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('chat2api-theme');
+        var savedTheme = localStorage.getItem('quota2api-theme') || localStorage.getItem('chat2api-theme');
         var theme = savedTheme === 'dark' || savedTheme === 'light'
           ? savedTheme
           : 'light';
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.getElementById('theme-color-meta');
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0f' : '#f7f5f0');
-        var savedLang = localStorage.getItem('chat2api-lang');
+        var savedLang = localStorage.getItem('quota2api-lang') || localStorage.getItem('chat2api-lang');
         if (savedLang === 'en' || savedLang === 'zh') {
           document.documentElement.setAttribute('lang', savedLang === 'en' ? 'en' : 'zh-CN');
         }
@@ -46,9 +67,9 @@
   <!-- Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Chat2API Home">
-        <img src="assets/logo.png" alt="Chat2API" class="brand-logo" width="32" height="32" />
-        <span class="brand-name">Chat2API</span>
+      <a href="#top" class="brand" aria-label="Quota2API Home">
+        <img src="assets/logo.png" alt="Quota2API" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">Quota2API</span>
         <span class="brand-version">v1.6.0</span>
       </a>
 
@@ -94,16 +115,16 @@
       <div class="container hero-inner">
         <a href="https://github.com/margrop/Chat2API/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer" class="release-pill">
           <span class="pill-dot" aria-hidden="true"></span>
-          <span data-i18n="hero.badge">v1.6.0 已发布 · 2026-12 全渠道模型阵容与 NAS 套件</span>
+          <span data-i18n="hero.badge">原 Chat2API · v1.6.0 · 2026-12 全渠道模型阵容与 NAS 套件</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
 
         <h1 class="hero-title" data-i18n-html="hero.title">
-          把所有 AI 网页端，<br />收拢成一个 OpenAI API
+          把所有 AI 网页额度，<br />转为 OpenAI 兼容网关
         </h1>
 
         <p class="hero-subtitle" data-i18n="hero.subtitle">
-          统一接入 DeepSeek、GLM、Kimi、MiniMax、Qwen、Doubao 等 16 个内置渠道。支持桌面客户端、Docker Web、群晖 / 飞牛 / 威联通 NAS 与 npm CLI，内置自动签到、健康检查、负载均衡与通用工具调用。
+          Quota2API（原 Chat2API）将 DeepSeek、GLM、Kimi、MiniMax、Qwen、Doubao 等 16 个内置渠道的网页额度统一转换为自托管 OpenAI 兼容 API 网关。支持桌面客户端、Docker Web、群晖 / 飞牛 / 威联通 NAS 与 npm CLI，内置自动签到、健康检查与通用工具调用。
         </p>
 
         <div class="hero-cta">
@@ -137,7 +158,7 @@
                 src="assets/screenshots/dashboard-light.png"
                 data-light-src="assets/screenshots/dashboard-light.png"
                 data-dark-src="assets/screenshots/dashboard-dark.png"
-                alt="Chat2API 仪表盘界面预览"
+                alt="Quota2API 仪表盘界面预览"
                 class="theme-screenshot hero-screenshot zoomable"
                 id="hero-screenshot"
               />
@@ -178,7 +199,7 @@
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="flow.eyebrow">架构总览</span>
           <h2 class="section-title" data-i18n="flow.title">一次接入，所有客户端即刻通用</h2>
-          <p class="section-desc" data-i18n="flow.desc">Chat2API 在本地或自建服务器上运行单个 HTTP 服务，对外暴露标准 OpenAI /v1 接口，对内统一编排多账号、模型映射与会话上下文。</p>
+          <p class="section-desc" data-i18n="flow.desc">Quota2API 在本地或自建服务器上运行单个 HTTP 服务，对外暴露标准 OpenAI /v1 接口，对内统一编排多账号网页额度、模型映射与会话上下文。</p>
         </div>
 
         <div class="arch-board reveal">
@@ -198,9 +219,9 @@
 
           <div class="arch-core">
             <div class="arch-core-head">
-              <img src="assets/logo.png" alt="Chat2API" width="28" height="28" />
+              <img src="assets/logo.png" alt="Quota2API" width="28" height="28" />
               <div>
-                <strong>Chat2API Gateway</strong>
+                <strong>Quota2API Gateway</strong>
                 <span>127.0.0.1:8080</span>
               </div>
             </div>
@@ -317,7 +338,7 @@
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="providers.eyebrow">支持渠道 · 2026-12 清单</span>
           <h2 class="section-title" data-i18n="providers.title">16 个内置供应商，点击模型即可复制 ID</h2>
-          <p class="section-desc" data-i18n="providers.desc">模型清单与 Chat2API v1.6.0 源码内置配置完全同步，已移除已退役旧模型。支持按登录方式或自动签到能力快速筛选。</p>
+          <p class="section-desc" data-i18n="providers.desc">模型清单与 Quota2API（原 Chat2API）v1.6.0 源码内置配置完全同步，已移除已退役旧模型。支持按登录方式或自动签到能力快速筛选。</p>
         </div>
 
         <div class="provider-controls reveal">
@@ -371,7 +392,7 @@
             <div class="window-viewport">
               <img
                 src="assets/screenshots/dashboard-light.png"
-                alt="Chat2API 仪表盘"
+                alt="Quota2API 仪表盘"
                 id="showcase-img"
                 class="showcase-img zoomable"
                 loading="lazy"
@@ -389,7 +410,7 @@
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="deploy.eyebrow">下载与部署 · v1.6.0</span>
           <h2 class="section-title" data-i18n="deploy.title">选择适合你的运行方式</h2>
-          <p class="section-desc" data-i18n="deploy.desc">所有平台均构建自同一套源码与前后端架构，并同步发布至 GitHub Releases 与 GHCR。</p>
+          <p class="section-desc" data-i18n="deploy.desc">所有平台均构建自同一套源码与前后端架构，并同步发布至 GitHub Releases 与 GHCR。品牌更名过渡期内，v1.6.0 安装包、Docker 镜像（ghcr.io/margrop/chat2api）与环境变量（CHAT2API_*）仍沿用原标识。</p>
         </div>
 
         <div class="deploy-tabs reveal" role="tablist" aria-label="Deployment methods">
@@ -621,7 +642,7 @@ chat2api --port 8080 --host 0.0.0.0 --password "your-strong-password"</code></pr
           <div class="api-intro reveal">
             <span class="eyebrow" data-i18n="api.eyebrow">快速调用</span>
             <h2 class="section-title" data-i18n="api.title">只改一行 Base URL，即可接入现有生态</h2>
-            <p class="section-desc" data-i18n="api.desc">将客户端的 OpenAI Base URL 指向你的 Chat2API 地址（例如 http://127.0.0.1:8080/v1），填入 API Key 和模型 ID 即可开始流式对话、深度思考或工具调用。</p>
+            <p class="section-desc" data-i18n="api.desc">将客户端的 OpenAI Base URL 指向你的 Quota2API 地址（例如 http://127.0.0.1:8080/v1），填入 API Key 和模型 ID 即可开始流式对话、深度思考或工具调用。</p>
             <ul class="api-points">
               <li><code>GET /v1/models</code> <span data-i18n="api.p1">列出所有可用与映射模型</span></li>
               <li><code>POST /v1/chat/completions</code> <span data-i18n="api.p2">支持 SSE 流式与 reasoning_content</span></li>
@@ -645,7 +666,7 @@ client = OpenAI(
 
 stream = client.chat.completions.create(
     model="deepseek-v4.1-flash",
-    messages=[{"role": "user", "content": "用三句话介绍 Chat2API"}],
+    messages=[{"role": "user", "content": "用三句话介绍 Quota2API"}],
     stream=True,
 )
 
@@ -669,7 +690,7 @@ for chunk in stream:
           <details class="faq-item" open>
             <summary data-i18n="faq.q1">macOS 提示「应用已损坏，无法打开」怎么办？</summary>
             <div class="faq-body">
-              <p data-i18n="faq.a1">未在 App Store 上架的开源应用可能触发 macOS 隔离属性提示。将应用拖入「应用程序」后，在终端执行以下命令即可解除限制：</p>
+              <p data-i18n="faq.a1">未在 App Store 上架的开源应用可能触发 macOS 隔离属性提示。将应用（v1.6.0 当前包名为 Chat2API.app）拖入「应用程序」后，在终端执行以下命令即可解除限制：</p>
               <pre><code>sudo xattr -rd com.apple.quarantine "/Applications/Chat2API.app"</code></pre>
             </div>
           </details>
@@ -696,9 +717,16 @@ for chunk in stream:
           </details>
 
           <details class="faq-item">
+            <summary data-i18n="faq.q6">Quota2API 和 Chat2API 是什么关系？旧域名还能访问吗？</summary>
+            <div class="faq-body">
+              <p data-i18n-html="faq.a6"><strong>Quota2API</strong> 是项目的新品牌名（原 <strong>Chat2API</strong>），核心定位保持不变：把多平台网页 AI 对话额度转为自托管 OpenAI 兼容 API 网关。官网主域名已切换至 <a href="https://quota2api.margrop.net">quota2api.margrop.net</a>，原域名 <code>chat2api.margrop.net</code> 将通过 301 跳转持续兼容访问；过渡期内 v1.6.0 发行包、Docker 镜像和 <code>CHAT2API_*</code> 环境变量暂保持原名以确保兼容。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
             <summary data-i18n="faq.q5">项目使用什么开源协议？如何致谢上游？</summary>
             <div class="faq-body">
-              <p data-i18n-html="faq.a5">Chat2API 采用 <strong>GPL-3.0</strong> 开源协议，可自由使用、修改与分发，衍生作品需保持同协议开源。本维护分支基于上游 <a href="https://github.com/xiaoY233/Chat2API" target="_blank" rel="noopener noreferrer">xiaoY233/Chat2API</a> 持续迭代，新增了 2026-12 模型阵容、Docker Web、NAS 套件、自动签到与健康监控等特性。</p>
+              <p data-i18n-html="faq.a5">Quota2API（原 Chat2API）采用 <strong>GPL-3.0</strong> 开源协议，可自由使用、修改与分发，衍生作品需保持同协议开源。本维护分支基于上游 <a href="https://github.com/xiaoY233/Chat2API" target="_blank" rel="noopener noreferrer">xiaoY233/Chat2API</a> 持续迭代，新增了 2026-12 模型阵容、Docker Web、NAS 套件、自动签到与健康监控等特性。</p>
             </div>
           </details>
         </div>
@@ -709,7 +737,7 @@ for chunk in stream:
     <section class="section cta-section">
       <div class="container">
         <div class="cta-card reveal">
-          <h2 data-i18n="cta.title">现在就把你的 AI 渠道统一起来</h2>
+          <h2 data-i18n="cta.title">现在就把你的 AI 网页额度统一起来</h2>
           <p data-i18n="cta.desc">免费、开源、完全运行在你自己的设备或服务器上。</p>
           <div class="hero-cta">
             <a href="#deploy" class="btn btn-primary" data-i18n="cta.primary">立即获取 v1.6.0</a>
@@ -724,8 +752,8 @@ for chunk in stream:
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/logo.png" alt="Chat2API" width="24" height="24" />
-        <span><strong>Chat2API</strong> · v1.6.0 · GPL-3.0</span>
+        <img src="assets/logo.png" alt="Quota2API" width="24" height="24" />
+        <span><strong>Quota2API</strong> <small class="footer-alias">(formerly Chat2API)</small> · v1.6.0 · GPL-3.0</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/margrop/Chat2API" target="_blank" rel="noopener noreferrer">GitHub</a>
