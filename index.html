@@ -10,11 +10,11 @@
   <meta property="og:url" content="https://quota2api.margrop.net/" />
   <meta property="og:title" content="Quota2API — Turn web AI chat quotas into a self-hosted OpenAI-compatible API gateway (Chat2API)" />
   <meta property="og:description" content="将 16 个主流 AI 网页端额度统一转换为 OpenAI 兼容 API 网关，支持桌面端、Docker、NAS 套件与 npm CLI。内置自动签到、健康检查与负载均衡。" />
-  <meta property="og:image" content="https://quota2api.margrop.net/assets/screenshots/dashboard-light.png" />
+  <meta property="og:image" content="https://quota2api.margrop.net/assets/banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Quota2API — Turn web AI chat quotas into a self-hosted OpenAI-compatible API gateway (Chat2API)" />
   <meta name="twitter:description" content="把所有 AI 网页额度，变成一个自托管 OpenAI 兼容 API 网关（原 Chat2API）。支持 16 个内置渠道、自动签到、健康监控与多平台部署。" />
-  <meta name="twitter:image" content="https://quota2api.margrop.net/assets/screenshots/dashboard-light.png" />
+  <meta name="twitter:image" content="https://quota2api.margrop.net/assets/banner.png" />
   <meta name="theme-color" content="#f7f5f0" id="theme-color-meta" />
   <link rel="canonical" href="https://quota2api.margrop.net/" />
   <script type="application/ld+json">
@@ -34,7 +34,7 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "codeRepository": "https://github.com/margrop/Chat2API"
+    "codeRepository": "https://github.com/margrop/Quota2API"
   }
   </script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
@@ -88,7 +88,7 @@
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
-        <a class="github-btn" href="https://github.com/margrop/Chat2API" target="_blank" rel="noopener noreferrer">
+        <a class="github-btn" href="https://github.com/margrop/Quota2API" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span>GitHub</span>
         </a>
@@ -105,7 +105,7 @@
       <a href="#deploy" data-i18n="nav.deploy">下载与部署</a>
       <a href="#api" data-i18n="nav.api">API</a>
       <a href="#faq" data-i18n="nav.faq">常见问题</a>
-      <a href="https://github.com/margrop/Chat2API" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://github.com/margrop/Quota2API" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
 
@@ -113,7 +113,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-inner">
-        <a href="https://github.com/margrop/Chat2API/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer" class="release-pill">
+        <a href="https://github.com/margrop/Quota2API/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer" class="release-pill">
           <span class="pill-dot" aria-hidden="true"></span>
           <span data-i18n="hero.badge">原 Chat2API · v1.6.0 · 2026-12 全渠道模型阵容与 NAS 套件</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -319,7 +319,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
               </div>
               <h3 data-i18n="f6.title">本地优先，安全可控</h3>
-              <p data-i18n="f6.desc">所有账号凭证、会话与日志仅保存在你自己的设备或容器 /data 目录中。支持多 API Key 鉴权、Web 后台密码保护、AES-256-GCM 静态加密（CHAT2API_ENCRYPTION_KEY）及日志敏感信息自动脱敏。</p>
+              <p data-i18n="f6.desc">所有账号凭证、会话与日志仅保存在你自己的设备或容器 /data 目录中。支持多 API Key 鉴权、Web 后台密码保护、AES-256-GCM 静态加密及日志敏感信息自动脱敏。</p>
             </div>
             <div class="inline-tags">
               <span>API Keys</span>
@@ -410,7 +410,7 @@
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="deploy.eyebrow">下载与部署 · v1.6.0</span>
           <h2 class="section-title" data-i18n="deploy.title">选择适合你的运行方式</h2>
-          <p class="section-desc" data-i18n="deploy.desc">所有平台均构建自同一套源码与前后端架构，并同步发布至 GitHub Releases 与 GHCR。品牌更名过渡期内，v1.6.0 安装包、Docker 镜像（ghcr.io/margrop/chat2api）与环境变量（CHAT2API_*）仍沿用原标识。</p>
+          <p class="section-desc" data-i18n="deploy.desc">所有平台均构建自同一套源码与前后端架构，并同步发布至 GitHub Releases 与 GHCR。主仓库与 main 分支已全面更名为 Quota2API（QUOTA2API_* / ghcr.io/margrop/quota2api / @margrop/quota2api）；已发布的 v1.6.0 构件、镜像与下方命令仍沿用原标识，待下个版本切换。</p>
         </div>
 
         <div class="deploy-tabs reveal" role="tablist" aria-label="Deployment methods">
@@ -432,11 +432,11 @@
                 </div>
               </div>
               <div class="dl-links">
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-mac-arm64.dmg" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-1.6.0-mac-arm64.dmg" target="_blank" rel="noopener noreferrer">
                   <span>arm64.dmg <small>Apple Silicon</small></span>
                   <strong>99 MB</strong>
                 </a>
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-mac-x64.dmg" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-1.6.0-mac-x64.dmg" target="_blank" rel="noopener noreferrer">
                   <span>x64.dmg <small>Intel</small></span>
                   <strong>103.4 MB</strong>
                 </a>
@@ -452,11 +452,11 @@
                 </div>
               </div>
               <div class="dl-links">
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-x64-setup.exe" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-1.6.0-x64-setup.exe" target="_blank" rel="noopener noreferrer">
                   <span>x64-setup.exe <small data-i18n="deploy.installer">安装向导</small></span>
                   <strong>81.2 MB</strong>
                 </a>
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-x64-portable.exe" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-1.6.0-x64-portable.exe" target="_blank" rel="noopener noreferrer">
                   <span>x64-portable.exe <small data-i18n="deploy.portable">便携版</small></span>
                   <strong>80.8 MB</strong>
                 </a>
@@ -472,15 +472,15 @@
                 </div>
               </div>
               <div class="dl-links">
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-x86_64.AppImage" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-1.6.0-x86_64.AppImage" target="_blank" rel="noopener noreferrer">
                   <span>x86_64.AppImage</span>
                   <strong>106.5 MB</strong>
                 </a>
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-arm64.AppImage" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-1.6.0-arm64.AppImage" target="_blank" rel="noopener noreferrer">
                   <span>arm64.AppImage</span>
                   <strong>106.8 MB</strong>
                 </a>
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-amd64.deb" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-1.6.0-amd64.deb" target="_blank" rel="noopener noreferrer">
                   <span>amd64.deb <small>Debian / Ubuntu</small></span>
                   <strong>73.7 MB</strong>
                 </a>
@@ -489,7 +489,7 @@
           </div>
           <p class="deploy-note">
             <span data-i18n="deploy.releaseNote">查看全部构件与 SHA-256 校验文件：</span>
-            <a href="https://github.com/margrop/Chat2API/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer">GitHub Releases v1.6.0 ↗</a>
+            <a href="https://github.com/margrop/Quota2API/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer">GitHub Releases v1.6.0 ↗</a>
           </p>
         </div>
 
@@ -560,11 +560,11 @@
                 </div>
               </div>
               <div class="dl-links">
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-Synology-1.6.0-x86_64.spk" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-Synology-1.6.0-x86_64.spk" target="_blank" rel="noopener noreferrer">
                   <span>x86_64.spk</span>
                   <strong>48.8 MB</strong>
                 </a>
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-Synology-1.6.0-arm64.spk" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-Synology-1.6.0-arm64.spk" target="_blank" rel="noopener noreferrer">
                   <span>arm64.spk</span>
                   <strong>49.2 MB</strong>
                 </a>
@@ -580,11 +580,11 @@
                 </div>
               </div>
               <div class="dl-links">
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-FnOS-1.6.0-x86.fpk" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-FnOS-1.6.0-x86.fpk" target="_blank" rel="noopener noreferrer">
                   <span>x86.fpk</span>
                   <strong>2.2 MB</strong>
                 </a>
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-FnOS-1.6.0-arm.fpk" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-FnOS-1.6.0-arm.fpk" target="_blank" rel="noopener noreferrer">
                   <span>arm.fpk</span>
                   <strong>2.2 MB</strong>
                 </a>
@@ -600,11 +600,11 @@
                 </div>
               </div>
               <div class="dl-links">
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-QNAP-1.6.0-x86_64.qpkg" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-QNAP-1.6.0-x86_64.qpkg" target="_blank" rel="noopener noreferrer">
                   <span>x86_64.qpkg</span>
                   <strong>48.7 MB</strong>
                 </a>
-                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-QNAP-1.6.0-arm64.qpkg" target="_blank" rel="noopener noreferrer">
+                <a class="dl-item" href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/Chat2API-QNAP-1.6.0-arm64.qpkg" target="_blank" rel="noopener noreferrer">
                   <span>arm64.qpkg</span>
                   <strong>49 MB</strong>
                 </a>
@@ -613,7 +613,7 @@
           </div>
           <p class="deploy-note">
             <span data-i18n="deploy.checksumNote">校验所有 NAS 与 CLI 安装包：</span>
-            <a href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/SHA256SUMS-packages.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS-packages.txt ↗</a>
+            <a href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/SHA256SUMS-packages.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS-packages.txt ↗</a>
           </p>
         </div>
 
@@ -629,7 +629,7 @@ chat2api --port 8080 --host 0.0.0.0 --password "your-strong-password"</code></pr
           </div>
           <p class="deploy-note">
             <span data-i18n="deploy.npmNote">也可直接下载离线 tarball 包安装：</span>
-            <a href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/margrop-chat2api-1.6.0.tgz" target="_blank" rel="noopener noreferrer">margrop-chat2api-1.6.0.tgz (2 MB) ↗</a>
+            <a href="https://github.com/margrop/Quota2API/releases/download/v1.6.0/margrop-chat2api-1.6.0.tgz" target="_blank" rel="noopener noreferrer">margrop-chat2api-1.6.0.tgz (2 MB) ↗</a>
           </p>
         </div>
       </div>
@@ -719,7 +719,7 @@ for chunk in stream:
           <details class="faq-item">
             <summary data-i18n="faq.q6">Quota2API 和 Chat2API 是什么关系？旧域名还能访问吗？</summary>
             <div class="faq-body">
-              <p data-i18n-html="faq.a6"><strong>Quota2API</strong> 是项目的新品牌名（原 <strong>Chat2API</strong>），核心定位保持不变：把多平台网页 AI 对话额度转为自托管 OpenAI 兼容 API 网关。官网主域名已切换至 <a href="https://quota2api.margrop.net">quota2api.margrop.net</a>，原域名 <code>chat2api.margrop.net</code> 将通过 301 跳转持续兼容访问；过渡期内 v1.6.0 发行包、Docker 镜像和 <code>CHAT2API_*</code> 环境变量暂保持原名以确保兼容。</p>
+              <p data-i18n-html="faq.a6"><strong>Quota2API</strong> 是项目的新品牌名（原 <strong>Chat2API</strong>），核心定位保持不变：把多平台网页 AI 对话额度转为自托管 OpenAI 兼容 API 网关。GitHub 主仓库已更名为 <a href="https://github.com/margrop/Quota2API" target="_blank" rel="noopener noreferrer">margrop/Quota2API</a>，官网主域名为 <a href="https://quota2api.margrop.net">quota2api.margrop.net</a>（旧域名 <code>chat2api.margrop.net</code> 通过 301 跳转兼容）。<code>main</code> 分支已完成 <code>QUOTA2API_*</code> / <code>@margrop/quota2api</code> / <code>ghcr.io/margrop/quota2api</code> 更名；已发布的 v1.6.0 构件、Docker 镜像与 <code>CHAT2API_*</code> 环境变量将在下个版本同步切换。</p>
             </div>
           </details>
 
@@ -741,7 +741,7 @@ for chunk in stream:
           <p data-i18n="cta.desc">免费、开源、完全运行在你自己的设备或服务器上。</p>
           <div class="hero-cta">
             <a href="#deploy" class="btn btn-primary" data-i18n="cta.primary">立即获取 v1.6.0</a>
-            <a href="https://github.com/margrop/Chat2API" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="cta.secondary">访问 GitHub 仓库</a>
+            <a href="https://github.com/margrop/Quota2API" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="cta.secondary">访问 GitHub 仓库</a>
           </div>
         </div>
       </div>
@@ -756,9 +756,9 @@ for chunk in stream:
         <span><strong>Quota2API</strong> <small class="footer-alias">(formerly Chat2API)</small> · v1.6.0 · GPL-3.0</span>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/margrop/Chat2API" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/margrop/Chat2API/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a href="https://github.com/margrop/Chat2API/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/margrop/Quota2API" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/margrop/Quota2API/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/margrop/Quota2API/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         <a href="https://github.com/xiaoY233/Chat2API" target="_blank" rel="noopener noreferrer" data-i18n="footer.upstream">上游仓库</a>
         <a href="https://github.com/margrop/chat2api-site" target="_blank" rel="noopener noreferrer" data-i18n="footer.siteSource">官网源码</a>
       </div>

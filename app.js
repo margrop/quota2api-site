@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  /* Exact built-in provider dataset synced with Chat2API v1.6.0 */
+  /* Exact built-in provider dataset synced with Quota2API v1.6.0 */
   const PROVIDERS = [
     {
       id: 'deepseek',
@@ -369,7 +369,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
       'showcase.t6': 'Health Monitor',
       'deploy.eyebrow': 'Download & Deploy · v1.6.0',
       'deploy.title': 'Run Quota2API your way',
-      'deploy.desc': 'Every target is built from the exact same frontend and backend codebase and published to GitHub Releases and GHCR. During the Chat2API → Quota2API transition, v1.6.0 packages, Docker images (ghcr.io/margrop/chat2api), and CHAT2API_* env vars keep their existing identifiers.',
+      'deploy.desc': 'Every target is built from the exact same frontend and backend codebase and published to GitHub Releases and GHCR. The repository and main branch have been renamed to Quota2API (QUOTA2API_* / ghcr.io/margrop/quota2api / @margrop/quota2api); already-published v1.6.0 assets, images, and the commands below keep the previous identifiers until the next release.',
       'deploy.tabDesktop': 'Desktop App',
       'deploy.tabNas': 'NAS Packages',
       'deploy.macDesc': 'Apple Silicon & Intel · Menu bar tray',
@@ -413,7 +413,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
       'faq.q4': 'Why can\'t other devices on my LAN reach 127.0.0.1:8080?',
       'faq.a4': '127.0.0.1 always points to the caller itself. Use the host\'s LAN IP or domain, bind to 0.0.0.0 (Docker maps it automatically; npm CLI uses --host 0.0.0.0), and enable API Key authentication plus a Web password.',
       'faq.q6': 'What is the relationship between Quota2API and Chat2API?',
-      'faq.a6': '<strong>Quota2API</strong> is the new brand name for <strong>Chat2API</strong> — turning web AI chat quotas into a self-hosted OpenAI-compatible API gateway. The primary homepage is now <a href="https://quota2api.margrop.net">quota2api.margrop.net</a>, while <code>chat2api.margrop.net</code> stays reachable via 301 redirect. Published v1.6.0 binaries, Docker images, and <code>CHAT2API_*</code> env vars keep existing names during the transition.',
+      'faq.a6': '<strong>Quota2API</strong> is the new brand name for <strong>Chat2API</strong> — turning web AI chat quotas into a self-hosted OpenAI-compatible API gateway. The GitHub repository is now <a href="https://github.com/margrop/Quota2API" target="_blank" rel="noopener noreferrer">margrop/Quota2API</a> and the primary site is <a href="https://quota2api.margrop.net">quota2api.margrop.net</a> (with <code>chat2api.margrop.net</code> 301-redirected). The <code>main</code> branch has already switched to <code>QUOTA2API_*</code>, <code>@margrop/quota2api</code>, and <code>ghcr.io/margrop/quota2api</code>; already-published v1.6.0 binaries, Docker images, and <code>CHAT2API_*</code> env vars will switch in the next release.',
       'faq.q5': 'What license is used and how does it relate to upstream?',
       'faq.a5': 'Quota2API (formerly Chat2API) is licensed under <strong>GPL-3.0</strong>. You may freely use, modify, and distribute it under the same license. This fork builds on <a href="https://github.com/xiaoY233/Chat2API" target="_blank" rel="noopener noreferrer">xiaoY233/Chat2API</a> with the 2026-12 model catalog, Docker Web, NAS packages, auto check-in, and health monitoring.',
       'cta.title': 'Unify all your AI web quotas today',
