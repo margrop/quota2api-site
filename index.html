@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat2API — 统一多平台 AI 服务的 OpenAI 兼容网关</title>
+  <meta name="description" content="Chat2API 将 DeepSeek、GLM、Kimi、MiniMax、Qwen、Doubao 等 16 个主流 AI 平台网页端统一转换为标准 OpenAI 兼容 API。支持桌面客户端、Docker Web、群晖/飞牛/威联通 NAS 套件与 npm CLI，内置自动签到、健康监控与通用工具调用。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chat2api.margrop.net/" />
+  <meta property="og:title" content="Chat2API — 统一多平台 AI 服务的 OpenAI 兼容网关" />
+  <meta property="og:description" content="将 16 个主流 AI 网页端统一转换为 OpenAI 兼容 API，支持桌面端、Docker、NAS 套件与 npm CLI。内置自动签到、健康检查与负载均衡。" />
+  <meta property="og:image" content="https://chat2api.margrop.net/assets/screenshots/dashboard-light.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chat2API — 统一多平台 AI 服务的 OpenAI 兼容网关" />
+  <meta name="twitter:description" content="把所有 AI 网页端，变成一个 OpenAI 兼容 API。支持 16 个内置渠道、自动签到、健康监控与多平台部署。" />
+  <meta name="twitter:image" content="https://chat2api.margrop.net/assets/screenshots/dashboard-light.png" />
+  <meta name="theme-color" content="#f7f5f0" id="theme-color-meta" />
+  <link rel="canonical" href="https://chat2api.margrop.net/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="256x256" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('chat2api-theme');
+        var theme = savedTheme === 'dark' || savedTheme === 'light'
+          ? savedTheme
+          : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0f' : '#f7f5f0');
+        var savedLang = localStorage.getItem('chat2api-lang');
+        if (savedLang === 'en' || savedLang === 'zh') {
+          document.documentElement.setAttribute('lang', savedLang === 'en' ? 'en' : 'zh-CN');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Chat2API Home">
+        <img src="assets/logo.png" alt="Chat2API" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">Chat2API</span>
+        <span class="brand-version">v1.6.0</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#features" data-i18n="nav.features">特性</a>
+        <a href="#providers" data-i18n="nav.providers">渠道</a>
+        <a href="#showcase" data-i18n="nav.showcase">界面</a>
+        <a href="#deploy" data-i18n="nav.deploy">下载与部署</a>
+        <a href="#api" data-i18n="nav.api">API</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+        <a class="github-btn" href="https://github.com/margrop/Chat2API" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#features" data-i18n="nav.features">特性</a>
+      <a href="#providers" data-i18n="nav.providers">渠道</a>
+      <a href="#showcase" data-i18n="nav.showcase">界面</a>
+      <a href="#deploy" data-i18n="nav.deploy">下载与部署</a>
+      <a href="#api" data-i18n="nav.api">API</a>
+      <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      <a href="https://github.com/margrop/Chat2API" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <a href="https://github.com/margrop/Chat2API/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer" class="release-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">v1.6.0 已发布 · 2026-12 全渠道模型阵容与 NAS 套件</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+
+        <h1 class="hero-title" data-i18n-html="hero.title">
+          把所有 AI 网页端，<br />收拢成一个 OpenAI API
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          统一接入 DeepSeek、GLM、Kimi、MiniMax、Qwen、Doubao 等 16 个内置渠道。支持桌面客户端、Docker Web、群晖 / 飞牛 / 威联通 NAS 与 npm CLI，内置自动签到、健康检查、负载均衡与通用工具调用。
+        </p>
+
+        <div class="hero-cta">
+          <a href="#deploy" class="btn btn-primary" data-i18n="hero.ctaPrimary">下载 v1.6.0</a>
+          <a href="#providers" class="btn btn-secondary" data-i18n="hero.ctaSecondary">浏览 16 个渠道</a>
+        </div>
+
+        <button class="cli-pill" type="button" data-copy="docker run -d --name chat2api -p 8080:8080 -v $(pwd)/data:/data ghcr.io/margrop/chat2api:latest">
+          <span class="cli-prompt">$</span>
+          <code class="cli-text">docker run -d -p 8080:8080 ghcr.io/margrop/chat2api:latest</code>
+          <span class="cli-copy-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </span>
+        </button>
+
+        <!-- Product Window -->
+        <div class="hero-stage">
+          <div class="app-window">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="window-address">
+                <span class="status-pulse" aria-hidden="true"></span>
+                <span>127.0.0.1:8080/v1</span>
+              </div>
+              <span class="window-tag" data-i18n="hero.windowTag">OpenAI 兼容</span>
+            </div>
+            <div class="window-viewport">
+              <img
+                src="assets/screenshots/dashboard-light.png"
+                data-light-src="assets/screenshots/dashboard-light.png"
+                data-dark-src="assets/screenshots/dashboard-dark.png"
+                alt="Chat2API 仪表盘界面预览"
+                class="theme-screenshot hero-screenshot zoomable"
+                id="hero-screenshot"
+              />
+            </div>
+          </div>
+          <div class="stage-caption">
+            <span data-i18n="hero.caption">真实 v1.6.0 界面截图 · 切换右上角主题可同步预览深浅色双模式</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <section class="metrics-strip" aria-label="Key numbers">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <div class="metric-value">16</div>
+          <div class="metric-label" data-i18n="metrics.providers">内置 AI 渠道</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">51</div>
+          <div class="metric-label" data-i18n="metrics.models">独立热门模型（94 渠道槽位）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">8</div>
+          <div class="metric-label" data-i18n="metrics.checkin">支持自动签到 / 额度刷新</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">4</div>
+          <div class="metric-label" data-i18n="metrics.deploy">部署形态：桌面 / Docker / NAS / CLI</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Flow -->
+    <section class="section flow-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="flow.eyebrow">架构总览</span>
+          <h2 class="section-title" data-i18n="flow.title">一次接入，所有客户端即刻通用</h2>
+          <p class="section-desc" data-i18n="flow.desc">Chat2API 在本地或自建服务器上运行单个 HTTP 服务，对外暴露标准 OpenAI /v1 接口，对内统一编排多账号、模型映射与会话上下文。</p>
+        </div>
+
+        <div class="arch-board reveal">
+          <div class="arch-col">
+            <div class="arch-col-label" data-i18n="flow.clients">你的客户端</div>
+            <div class="arch-chip">Cherry Studio</div>
+            <div class="arch-chip">Cline / Roo-Code</div>
+            <div class="arch-chip">Kilo Code</div>
+            <div class="arch-chip">Open WebUI</div>
+            <div class="arch-chip">OpenAI SDK / curl</div>
+          </div>
+
+          <div class="arch-wire" aria-hidden="true">
+            <svg viewBox="0 0 80 40" preserveAspectRatio="none"><path d="M0 20 H80" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/></svg>
+            <span class="wire-label">/v1</span>
+          </div>
+
+          <div class="arch-core">
+            <div class="arch-core-head">
+              <img src="assets/logo.png" alt="Chat2API" width="28" height="28" />
+              <div>
+                <strong>Chat2API Gateway</strong>
+                <span>127.0.0.1:8080</span>
+              </div>
+            </div>
+            <ul class="arch-core-list">
+              <li data-i18n="flow.core1">轮询 / 填充优先 / 故障转移</li>
+              <li data-i18n="flow.core2">模型通配符映射与 Auto 分散路由</li>
+              <li data-i18n="flow.core3">提示词注入通用 Function Calling</li>
+              <li data-i18n="flow.core4">滑动窗口 / 摘要上下文压缩</li>
+              <li data-i18n="flow.core5">自动签到调度与 Webhook 告警</li>
+            </ul>
+          </div>
+
+          <div class="arch-wire" aria-hidden="true">
+            <svg viewBox="0 0 80 40" preserveAspectRatio="none"><path d="M0 20 H80" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/></svg>
+            <span class="wire-label">SSE</span>
+          </div>
+
+          <div class="arch-col">
+            <div class="arch-col-label" data-i18n="flow.upstreams">上游渠道（16）</div>
+            <div class="arch-provider-cluster">
+              <span class="mini-p"><img src="assets/providers/deepseek.svg" alt="DeepSeek" />DeepSeek</span>
+              <span class="mini-p"><img src="assets/providers/glm.svg" alt="GLM" />GLM</span>
+              <span class="mini-p"><img src="assets/providers/kimi.svg" alt="Kimi" />Kimi</span>
+              <span class="mini-p"><img src="assets/providers/minimax.svg" alt="MiniMax" />MiniMax</span>
+              <span class="mini-p"><img src="assets/providers/qwen.svg" alt="Qwen" />Qwen</span>
+              <span class="mini-p"><img src="assets/providers/doubao.svg" alt="Doubao" />Doubao</span>
+              <span class="mini-p"><img src="assets/providers/mimo.svg" alt="Mimo" />Mimo</span>
+              <span class="mini-p"><img src="assets/providers/perplexity.svg" alt="Perplexity" />Perplexity</span>
+              <span class="mini-p mini-p-more" data-i18n="flow.more">+ 8 个渠道</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="features.eyebrow">核心能力</span>
+          <h2 class="section-title" data-i18n="features.title">为长期自建运行而设计的细节</h2>
+          <p class="section-desc" data-i18n="features.desc">不只是转发请求。从多账号保活、工具调用兼容到数据脱敏与容器化运维，每一项能力都直接来自真实使用场景。</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+            </div>
+            <h3 data-i18n="f1.title">OpenAI 兼容代理与负载均衡</h3>
+            <p data-i18n="f1.desc">暴露标准 /v1/models 与 /v1/chat/completions（流式 SSE 与非流式）。支持轮询、填充优先、故障转移三种策略，以及基于各渠道的 Auto 自动分散路由与准确的 Token 用量统计。</p>
+            <div class="inline-tags">
+              <span>Round Robin</span>
+              <span>Fill First</span>
+              <span>Failover</span>
+              <span>Auto Dispersion</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+            </div>
+            <h3 data-i18n="f2.title">自动签到与每日额度刷新</h3>
+            <p data-i18n="f2.desc">内置后台定时调度器，按 UTC+8 业务日自动去重，支持随机抖动、启动后补签、Token 自动续期与 /v0/management/checkin/* 管理接口。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+            </div>
+            <h3 data-i18n="f3.title">健康监控与 Webhook 告警</h3>
+            <p data-i18n="f3.desc">定期巡检全部账号有效性，支持冷却去重，异常时推送至飞书、钉钉、企业微信、Slack、Discord 或通用 Webhook，并提供 /api/health 状态端点。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3 data-i18n="f4.title">通用工具调用（Function Calling）</h3>
+            <p data-i18n="f4.desc">通过提示词工程为原生不支持工具调用的模型补齐标准 tool_calls 能力，开箱兼容 Cherry Studio、Cline、Roo-Code、Kilo Code 等编程与对话客户端。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 data-i18n="f5.title">上下文管理与思考 / 联网开关</h3>
+            <p data-i18n="f5.desc">支持滑动窗口、Token 上限与摘要压缩策略；可通过模型名后缀、标准参数（reasoning_effort / web_search）或自定义 HTTP Header 按需启用深度思考与联网搜索。</p>
+          </article>
+
+          <article class="bento-card bento-full reveal">
+            <div class="bento-copy">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3 data-i18n="f6.title">本地优先，安全可控</h3>
+              <p data-i18n="f6.desc">所有账号凭证、会话与日志仅保存在你自己的设备或容器 /data 目录中。支持多 API Key 鉴权、Web 后台密码保护、AES-256-GCM 静态加密（CHAT2API_ENCRYPTION_KEY）及日志敏感信息自动脱敏。</p>
+            </div>
+            <div class="inline-tags">
+              <span>API Keys</span>
+              <span>AES-256-GCM</span>
+              <span>Log Redaction</span>
+              <span>GPL-3.0</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Providers Matrix -->
+    <section class="section" id="providers">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="providers.eyebrow">支持渠道 · 2026-12 清单</span>
+          <h2 class="section-title" data-i18n="providers.title">16 个内置供应商，点击模型即可复制 ID</h2>
+          <p class="section-desc" data-i18n="providers.desc">模型清单与 Chat2API v1.6.0 源码内置配置完全同步，已移除已退役旧模型。支持按登录方式或自动签到能力快速筛选。</p>
+        </div>
+
+        <div class="provider-controls reveal">
+          <div class="filter-tabs" role="tablist" aria-label="Provider filters">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true" data-i18n="providers.filterAll">全部 (16)</button>
+            <button type="button" class="filter-tab" data-filter="oauth" role="tab" aria-selected="false" data-i18n="providers.filterOAuth">OAuth 登录</button>
+            <button type="button" class="filter-tab" data-filter="checkin" role="tab" aria-selected="false" data-i18n="providers.filterCheckin">自动签到 / 刷新</button>
+            <button type="button" class="filter-tab" data-filter="manual" role="tab" aria-selected="false" data-i18n="providers.filterManual">Token / Cookie</button>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="provider-search" data-i18n-placeholder="providers.searchPlaceholder" placeholder="搜索渠道或模型，如 deepseek、GLM-5.4、Qwen4..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="provider-grid" id="provider-grid" aria-live="polite">
+          <!-- Populated by app.js from exact built-in configs -->
+        </div>
+        <p class="empty-state" id="provider-empty" hidden data-i18n="providers.empty">没有匹配的渠道或模型，试试清空筛选条件。</p>
+      </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="showcase.eyebrow">界面预览</span>
+          <h2 class="section-title" data-i18n="showcase.title">桌面端与 Web 版同源一套界面</h2>
+          <p class="section-desc" data-i18n="showcase.desc">内置暖纸浅色与曜石深色双主题，以及完整中英文界面。点击截图可放大查看细节。</p>
+        </div>
+
+        <div class="showcase-tabs reveal" role="tablist" aria-label="Product screens">
+          <button type="button" class="showcase-tab active" data-screen="dashboard" role="tab" aria-selected="true" data-i18n="showcase.t1">仪表盘</button>
+          <button type="button" class="showcase-tab" data-screen="models" role="tab" aria-selected="false" data-i18n="showcase.t2">模型与映射</button>
+          <button type="button" class="showcase-tab" data-screen="proxy" role="tab" aria-selected="false" data-i18n="showcase.t3">代理与日志</button>
+          <button type="button" class="showcase-tab" data-screen="apiKeys" role="tab" aria-selected="false" data-i18n="showcase.t4">API Key</button>
+          <button type="button" class="showcase-tab" data-screen="checkin" role="tab" aria-selected="false" data-i18n="showcase.t5">自动签到</button>
+          <button type="button" class="showcase-tab" data-screen="health" role="tab" aria-selected="false" data-i18n="showcase.t6">健康监控</button>
+        </div>
+
+        <div class="showcase-frame reveal">
+          <div class="app-window">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="window-address">
+                <span class="status-pulse" aria-hidden="true"></span>
+                <span id="showcase-url">http://127.0.0.1:8080/#/dashboard</span>
+              </div>
+              <span class="window-tag" id="showcase-theme-note">v1.6.0</span>
+            </div>
+            <div class="window-viewport">
+              <img
+                src="assets/screenshots/dashboard-light.png"
+                alt="Chat2API 仪表盘"
+                id="showcase-img"
+                class="showcase-img zoomable"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <p class="showcase-caption" id="showcase-caption" data-i18n="showcase.c1">实时掌握总请求数、成功率、平均响应时间、活跃账号数与最近活动，一键启停代理与触发签到。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Deploy -->
+    <section class="section" id="deploy">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="deploy.eyebrow">下载与部署 · v1.6.0</span>
+          <h2 class="section-title" data-i18n="deploy.title">选择适合你的运行方式</h2>
+          <p class="section-desc" data-i18n="deploy.desc">所有平台均构建自同一套源码与前后端架构，并同步发布至 GitHub Releases 与 GHCR。</p>
+        </div>
+
+        <div class="deploy-tabs reveal" role="tablist" aria-label="Deployment methods">
+          <button type="button" class="deploy-tab active" data-deploy="desktop" role="tab" aria-selected="true" data-i18n="deploy.tabDesktop">桌面客户端</button>
+          <button type="button" class="deploy-tab" data-deploy="docker" role="tab" aria-selected="false">Docker Web</button>
+          <button type="button" class="deploy-tab" data-deploy="nas" role="tab" aria-selected="false" data-i18n="deploy.tabNas">NAS 套件</button>
+          <button type="button" class="deploy-tab" data-deploy="cli" role="tab" aria-selected="false">npm CLI</button>
+        </div>
+
+        <!-- Desktop Panel -->
+        <div class="deploy-panel active reveal" data-panel="desktop">
+          <div class="download-grid">
+            <div class="download-card">
+              <div class="os-head">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3"/></svg>
+                <div>
+                  <h3>macOS</h3>
+                  <span data-i18n="deploy.macDesc">Apple Silicon &amp; Intel · 系统托盘支持</span>
+                </div>
+              </div>
+              <div class="dl-links">
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-mac-arm64.dmg" target="_blank" rel="noopener noreferrer">
+                  <span>arm64.dmg <small>Apple Silicon</small></span>
+                  <strong>99 MB</strong>
+                </a>
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-mac-x64.dmg" target="_blank" rel="noopener noreferrer">
+                  <span>x64.dmg <small>Intel</small></span>
+                  <strong>103.4 MB</strong>
+                </a>
+              </div>
+            </div>
+
+            <div class="download-card">
+              <div class="os-head">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.45 10.94 4.3v7.32H3V5.45Zm0 13.1 7.94 1.15v-7.2H3v6.05Zm8.82 1.28L21 21v-8.5h-9.18v7.33Zm0-15.66v7.45H21V3l-9.18 1.17Z"/></svg>
+                <div>
+                  <h3>Windows</h3>
+                  <span data-i18n="deploy.winDesc">x64 安装包与便携免安装版</span>
+                </div>
+              </div>
+              <div class="dl-links">
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-x64-setup.exe" target="_blank" rel="noopener noreferrer">
+                  <span>x64-setup.exe <small data-i18n="deploy.installer">安装向导</small></span>
+                  <strong>81.2 MB</strong>
+                </a>
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-x64-portable.exe" target="_blank" rel="noopener noreferrer">
+                  <span>x64-portable.exe <small data-i18n="deploy.portable">便携版</small></span>
+                  <strong>80.8 MB</strong>
+                </a>
+              </div>
+            </div>
+
+            <div class="download-card">
+              <div class="os-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                <div>
+                  <h3>Linux</h3>
+                  <span data-i18n="deploy.linuxDesc">AppImage / deb / tar.gz</span>
+                </div>
+              </div>
+              <div class="dl-links">
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-x86_64.AppImage" target="_blank" rel="noopener noreferrer">
+                  <span>x86_64.AppImage</span>
+                  <strong>106.5 MB</strong>
+                </a>
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-arm64.AppImage" target="_blank" rel="noopener noreferrer">
+                  <span>arm64.AppImage</span>
+                  <strong>106.8 MB</strong>
+                </a>
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-1.6.0-amd64.deb" target="_blank" rel="noopener noreferrer">
+                  <span>amd64.deb <small>Debian / Ubuntu</small></span>
+                  <strong>73.7 MB</strong>
+                </a>
+              </div>
+            </div>
+          </div>
+          <p class="deploy-note">
+            <span data-i18n="deploy.releaseNote">查看全部构件与 SHA-256 校验文件：</span>
+            <a href="https://github.com/margrop/Chat2API/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer">GitHub Releases v1.6.0 ↗</a>
+          </p>
+        </div>
+
+        <!-- Docker Panel -->
+        <div class="deploy-panel" data-panel="docker" hidden>
+          <div class="code-card">
+            <div class="code-head">
+              <span>docker run · ghcr.io/margrop/chat2api:latest</span>
+              <button type="button" class="copy-btn" data-copy-target="docker-cmd" data-i18n="common.copy">复制</button>
+            </div>
+            <pre><code id="docker-cmd">docker run -d \
+  --name chat2api \
+  -p 8080:8080 \
+  -v $(pwd)/data:/data \
+  -e CHAT2API_WEB_PASSWORD=your-strong-password \
+  ghcr.io/margrop/chat2api:latest</code></pre>
+          </div>
+
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th data-i18n="env.col1">环境变量</th>
+                  <th data-i18n="env.col2">默认值</th>
+                  <th data-i18n="env.col3">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>CHAT2API_PORT</code></td>
+                  <td><code>8080</code></td>
+                  <td data-i18n="env.port">Web 管理后台与 /v1 OpenAI 代理共用的监听端口</td>
+                </tr>
+                <tr>
+                  <td><code>CHAT2API_DATA_DIR</code></td>
+                  <td><code>/data</code></td>
+                  <td data-i18n="env.dataDir">账号、配置与日志持久化目录</td>
+                </tr>
+                <tr>
+                  <td><code>CHAT2API_WEB_PASSWORD</code></td>
+                  <td data-i18n="env.empty">（空）</td>
+                  <td data-i18n="env.password">Web 管理后台访问密码，非本机访问时强烈建议设置</td>
+                </tr>
+                <tr>
+                  <td><code>CHAT2API_ENCRYPTION_KEY</code></td>
+                  <td data-i18n="env.empty">（空）</td>
+                  <td data-i18n="env.encKey">可选 AES-256-GCM 密钥，用于静态加密 /data/data.json</td>
+                </tr>
+                <tr>
+                  <td><code>CHAT2API_PROXY_AUTO_START</code></td>
+                  <td><code>true</code></td>
+                  <td data-i18n="env.autoStart">容器启动时自动开启 /v1 代理服务</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NAS Panel -->
+        <div class="deploy-panel" data-panel="nas" hidden>
+          <div class="download-grid">
+            <div class="download-card">
+              <div class="os-head">
+                <div class="nas-badge">SY</div>
+                <div>
+                  <h3 data-i18n="deploy.synTitle">群晖 Synology DSM 7.2+</h3>
+                  <span data-i18n="deploy.synDesc">内置离线 Docker 镜像 · 需 Container Manager</span>
+                </div>
+              </div>
+              <div class="dl-links">
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-Synology-1.6.0-x86_64.spk" target="_blank" rel="noopener noreferrer">
+                  <span>x86_64.spk</span>
+                  <strong>48.8 MB</strong>
+                </a>
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-Synology-1.6.0-arm64.spk" target="_blank" rel="noopener noreferrer">
+                  <span>arm64.spk</span>
+                  <strong>49.2 MB</strong>
+                </a>
+              </div>
+            </div>
+
+            <div class="download-card">
+              <div class="os-head">
+                <div class="nas-badge">FN</div>
+                <div>
+                  <h3 data-i18n="deploy.fnTitle">飞牛 fnOS</h3>
+                  <span data-i18n="deploy.fnDesc">应用中心手动安装 · 需安装 Node.js v24</span>
+                </div>
+              </div>
+              <div class="dl-links">
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-FnOS-1.6.0-x86.fpk" target="_blank" rel="noopener noreferrer">
+                  <span>x86.fpk</span>
+                  <strong>2.2 MB</strong>
+                </a>
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-FnOS-1.6.0-arm.fpk" target="_blank" rel="noopener noreferrer">
+                  <span>arm.fpk</span>
+                  <strong>2.2 MB</strong>
+                </a>
+              </div>
+            </div>
+
+            <div class="download-card">
+              <div class="os-head">
+                <div class="nas-badge">QN</div>
+                <div>
+                  <h3 data-i18n="deploy.qnapTitle">威联通 QNAP</h3>
+                  <span data-i18n="deploy.qnapDesc">内置离线 Docker 镜像 · 需 Container Station</span>
+                </div>
+              </div>
+              <div class="dl-links">
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-QNAP-1.6.0-x86_64.qpkg" target="_blank" rel="noopener noreferrer">
+                  <span>x86_64.qpkg</span>
+                  <strong>48.7 MB</strong>
+                </a>
+                <a class="dl-item" href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/Chat2API-QNAP-1.6.0-arm64.qpkg" target="_blank" rel="noopener noreferrer">
+                  <span>arm64.qpkg</span>
+                  <strong>49 MB</strong>
+                </a>
+              </div>
+            </div>
+          </div>
+          <p class="deploy-note">
+            <span data-i18n="deploy.checksumNote">校验所有 NAS 与 CLI 安装包：</span>
+            <a href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/SHA256SUMS-packages.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS-packages.txt ↗</a>
+          </p>
+        </div>
+
+        <!-- npm CLI Panel -->
+        <div class="deploy-panel" data-panel="cli" hidden>
+          <div class="code-card">
+            <div class="code-head">
+              <span>@margrop/chat2api</span>
+              <button type="button" class="copy-btn" data-copy-target="npm-cmd" data-i18n="common.copy">复制</button>
+            </div>
+            <pre><code id="npm-cmd">npm install -g @margrop/chat2api
+chat2api --port 8080 --host 0.0.0.0 --password "your-strong-password"</code></pre>
+          </div>
+          <p class="deploy-note">
+            <span data-i18n="deploy.npmNote">也可直接下载离线 tarball 包安装：</span>
+            <a href="https://github.com/margrop/Chat2API/releases/download/v1.6.0/margrop-chat2api-1.6.0.tgz" target="_blank" rel="noopener noreferrer">margrop-chat2api-1.6.0.tgz (2 MB) ↗</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- API Quickstart -->
+    <section class="section" id="api">
+      <div class="container">
+        <div class="api-split">
+          <div class="api-intro reveal">
+            <span class="eyebrow" data-i18n="api.eyebrow">快速调用</span>
+            <h2 class="section-title" data-i18n="api.title">只改一行 Base URL，即可接入现有生态</h2>
+            <p class="section-desc" data-i18n="api.desc">将客户端的 OpenAI Base URL 指向你的 Chat2API 地址（例如 http://127.0.0.1:8080/v1），填入 API Key 和模型 ID 即可开始流式对话、深度思考或工具调用。</p>
+            <ul class="api-points">
+              <li><code>GET /v1/models</code> <span data-i18n="api.p1">列出所有可用与映射模型</span></li>
+              <li><code>POST /v1/chat/completions</code> <span data-i18n="api.p2">支持 SSE 流式与 reasoning_content</span></li>
+              <li><code>GET /api/health</code> <span data-i18n="api.p3">渠道健康检查（正常 200 / 异常 503）</span></li>
+            </ul>
+          </div>
+
+          <div class="code-card api-code reveal">
+            <div class="code-tabs" role="tablist" aria-label="API examples">
+              <button type="button" class="code-tab active" data-code="python" role="tab" aria-selected="true">Python SDK</button>
+              <button type="button" class="code-tab" data-code="curl" role="tab" aria-selected="false">curl (SSE)</button>
+              <button type="button" class="code-tab" data-code="health" role="tab" aria-selected="false">Health Check</button>
+              <button type="button" class="copy-btn code-tab-copy" id="api-copy-btn" data-i18n="common.copy">复制</button>
+            </div>
+            <pre><code id="api-code-display">from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://127.0.0.1:8080/v1",
+    api_key="your-api-key",
+)
+
+stream = client.chat.completions.create(
+    model="deepseek-v4.1-flash",
+    messages=[{"role": "user", "content": "用三句话介绍 Chat2API"}],
+    stream=True,
+)
+
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="", flush=True)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="faq.eyebrow">常见问题</span>
+          <h2 class="section-title" data-i18n="faq.title">部署与使用前常被问到的问题</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary data-i18n="faq.q1">macOS 提示「应用已损坏，无法打开」怎么办？</summary>
+            <div class="faq-body">
+              <p data-i18n="faq.a1">未在 App Store 上架的开源应用可能触发 macOS 隔离属性提示。将应用拖入「应用程序」后，在终端执行以下命令即可解除限制：</p>
+              <pre><code>sudo xattr -rd com.apple.quarantine "/Applications/Chat2API.app"</code></pre>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">桌面端和 Docker Web 版有什么区别？</summary>
+            <div class="faq-body">
+              <p data-i18n="faq.a2">两者共用同一套前后端代码与代理核心。桌面端适合个人电脑使用，自带系统托盘和内置浏览器 OAuth 登录；Docker Web 版与 NAS 套件适合 7×24 小时在服务器或家用 NAS 上常驻运行，支持单端口提供管理后台与 /v1 API、后台密码与 AES-256-GCM 数据加密。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">自动签到是如何避免重复或风控的？</summary>
+            <div class="faq-body">
+              <p data-i18n="faq.a3">调度器按 UTC+8 业务日自动去重，每个账号每日仅签到一次；支持配置 15–1440 分钟扫描间隔与 0–60 分钟随机抖动，避免整点集中请求。目前支持 MiniMax、WorkBuddy、Trae 国内版、Qoder、QuWork、Doubao、ModelScope 与 LongCat。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">为什么局域网其他设备连不上 127.0.0.1:8080？</summary>
+            <div class="faq-body">
+              <p data-i18n="faq.a4">127.0.0.1 只指向调用方本机。局域网访问请将客户端 Base URL 改为部署机器的局域网 IP 或域名，并确保监听在 0.0.0.0（Docker 默认已映射，npm CLI 需加 --host 0.0.0.0），同时强烈建议开启 API Key 认证与 Web 后台密码。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">项目使用什么开源协议？如何致谢上游？</summary>
+            <div class="faq-body">
+              <p data-i18n-html="faq.a5">Chat2API 采用 <strong>GPL-3.0</strong> 开源协议，可自由使用、修改与分发，衍生作品需保持同协议开源。本维护分支基于上游 <a href="https://github.com/xiaoY233/Chat2API" target="_blank" rel="noopener noreferrer">xiaoY233/Chat2API</a> 持续迭代，新增了 2026-12 模型阵容、Docker Web、NAS 套件、自动签到与健康监控等特性。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-card reveal">
+          <h2 data-i18n="cta.title">现在就把你的 AI 渠道统一起来</h2>
+          <p data-i18n="cta.desc">免费、开源、完全运行在你自己的设备或服务器上。</p>
+          <div class="hero-cta">
+            <a href="#deploy" class="btn btn-primary" data-i18n="cta.primary">立即获取 v1.6.0</a>
+            <a href="https://github.com/margrop/Chat2API" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="cta.secondary">访问 GitHub 仓库</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Chat2API" width="24" height="24" />
+        <span><strong>Chat2API</strong> · v1.6.0 · GPL-3.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/margrop/Chat2API" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/margrop/Chat2API/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/margrop/Chat2API/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/xiaoY233/Chat2API" target="_blank" rel="noopener noreferrer" data-i18n="footer.upstream">上游仓库</a>
+        <a href="https://github.com/margrop/chat2api-site" target="_blank" rel="noopener noreferrer" data-i18n="footer.siteSource">官网源码</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <img alt="" id="lightbox-img" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
