@@ -387,6 +387,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
       'deploy.fnDesc': 'Manual App Center install · Requires Node.js v24',
       'deploy.qnapTitle': 'QNAP',
       'deploy.qnapDesc': 'Preloaded Docker image · Requires Container Station',
+      'deploy.qnapSource': 'App Repository (Recommended)',
       'deploy.checksumNote': 'Verify all NAS & CLI packages:',
       'deploy.npmNote': 'Or install directly from the release tarball:',
       'env.col1': 'Environment Variable',
