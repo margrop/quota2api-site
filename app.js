@@ -382,6 +382,7 @@ curl -sS "http://127.0.0.1:8080/api/health?refresh=true"`
       'deploy.releaseNote': 'View all assets & SHA-256 checksums:',
       'deploy.synTitle': 'Synology DSM 7.2+',
       'deploy.synDesc': 'Preloaded Docker image · Requires Container Manager',
+      'deploy.synSource': 'Package Source (Recommended)',
       'deploy.fnTitle': 'fnOS',
       'deploy.fnDesc': 'Manual App Center install · Requires Node.js v24',
       'deploy.qnapTitle': 'QNAP',
